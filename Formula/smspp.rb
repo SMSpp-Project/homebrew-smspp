@@ -33,10 +33,13 @@ class Smspp < Formula
     # CPLEX, Gurobi, SCIP and MOSEK are not redistributable, and the C
     # interface of Clarabel is in no formula, so the MILP Solvers come with
     # the HiGHS, DAQP and qpOASES backends alone; MCFLemonSolver takes
-    # abLEMON, the maintained fork of LEMON, from its own tap
+    # abLEMON, the maintained fork of LEMON, from its own tap; the channel of
+    # the core is brew, so that for a class of a module that the formula
+    # lacks the core says how to build it next to Homebrew
     args = %W[
       -DBUILD_SHARED_LIBS=ON
       -DBUILD_tests=OFF
+      -DSMSpp_CHANNEL=brew
       -DFETCHCONTENT_FULLY_DISCONNECTED=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_CPLEX=ON
       -DCMAKE_DISABLE_FIND_PACKAGE_GUROBI=ON
